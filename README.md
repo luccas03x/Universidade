@@ -13,7 +13,7 @@
 
 ## 📌 Sobre o projeto
 
-O **Universidade** é um sistema simples de cadastro de alunos. Ele foi feito em aula na **Universidade São Judas Tadeu**, em novembro de 2023, acompanhando o professor, e foi o meu primeiro contato com a ligação entre um programa **Java** e um banco de dados **MySQL**.
+O **Universidade** é um sistema simples de cadastro de alunos. Ele foi feito em aula na **Universidade São Judas Tadeu**, no final de 2023, acompanhando o professor, e foi o meu primeiro contato com a ligação entre um programa **Java** e um banco de dados **MySQL**.
 
 Pelo menu do programa, dá para:
 

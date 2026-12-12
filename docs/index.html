@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universidade - Cadastro de alunos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="topo">
+      <div>
+        <h1>Universidade</h1>
+        <p class="sub">Cadastro de alunos</p>
+      </div>
+      <button id="restaurar" type="button">Restaurar dados de exemplo</button>
+    </div>
+
+    <div class="abas">
+      <button type="button" data-aba="lista" class="ativa">Alunos</button>
+      <button type="button" data-aba="form">Cadastrar aluno</button>
+      <button type="button" data-aba="sql">Consulta SQL</button>
+    </div>
+
+    <p id="carregando">Carregando o banco de dados...</p>
+
+    <section id="aba-lista" hidden>
+      <div class="filtros">
+        <label for="busca">Buscar pelo nome</label>
+        <input id="busca" type="search" autocomplete="off">
+      </div>
+      <div class="tabela">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nome</th>
+              <th>RA</th>
+              <th>Telefone</th>
+              <th>Naturalidade</th>
+              <th class="num">Nota</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </div>
+      <p id="total" class="obs"></p>
+    </section>
+
+    <section id="aba-form" hidden>
+      <form id="form" novalidate>
+        <h2 id="form-titulo">Cadastrar aluno</h2>
+        <input type="hidden" id="id_aluno">
+
+        <label for="nome">Nome *</label>
+        <input id="nome" maxlength="100">
+
+        <div class="linha">
+          <div>
+            <label for="ra">RA *</label>
+            <input id="ra" inputmode="numeric" maxlength="15">
+          </div>
+          <div>
+            <label for="telefone">Telefone</label>
+            <input id="telefone" maxlength="20" placeholder="(11) 90000-0000">
+          </div>
+        </div>
+
+        <div class="linha">
+          <div>
+            <label for="naturalidade">Naturalidade</label>
+            <input id="naturalidade" maxlength="100">
+          </div>
+          <div class="curto">
+            <label for="nota">Nota (0 a 10)</label>
+            <input id="nota" inputmode="decimal" maxlength="4">
+          </div>
+        </div>
+
+        <div class="botoes">
+          <button type="submit" class="principal" id="salvar">Cadastrar</button>
+          <button type="button" id="cancelar">Cancelar</button>
+        </div>
+        <div id="form-msg"></div>
+      </form>
+    </section>
+
+    <section id="aba-sql" hidden>
+      <p class="obs primeiro">
+        O banco roda aqui no navegador. Dá para testar qualquer comando na tabela
+        <code>aluno</code>: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>...
+      </p>
+      <label for="consulta">Comando SQL</label>
+      <textarea id="consulta" rows="5" spellcheck="false"></textarea>
+      <p class="exemplos">
+        Exemplos:
+        <button type="button" class="link" data-exemplo="SELECT nome, nota FROM aluno WHERE nota >= 6 ORDER BY nota DESC;">aprovados</button>,
+        <button type="button" class="link" data-exemplo="SELECT ROUND(AVG(nota), 2) AS media, MIN(nota) AS menor, MAX(nota) AS maior FROM aluno;">média da turma</button>,
+        <button type="button" class="link" data-exemplo="SELECT naturalidade, COUNT(*) AS alunos FROM aluno GROUP BY naturalidade ORDER BY alunos DESC;">alunos por cidade</button>,
+        <button type="button" class="link" data-exemplo="UPDATE aluno SET nota = nota + 0.5 WHERE nota <= 9.5;">meio ponto para todos</button>
+      </p>
+      <button type="button" class="principal" id="executar">Executar</button>
+      <span class="atalho">ou Ctrl+Enter</span>
+      <div id="sql-msg"></div>
+      <div class="tabela" id="sql-resultado"></div>
+
+      <details>
+        <summary>Estrutura da tabela</summary>
+        <pre id="estrutura"></pre>
+      </details>
+    </section>
+
+    <div id="ultimo" hidden>
+      <p class="rotulo">Último comando executado no banco:</p>
+      <pre id="ultimo-sql"></pre>
+    </div>
+  </main>
+
+  <footer>
+    Versão web do projeto Universidade, feito em aula na São Judas em 2023 com Java e MySQL.
+    Aqui o banco é um SQLite rodando no navegador, e os dados ficam salvos só nele.
+    <a href="https://github.com/luccas03x/Universidade">Código no GitHub</a>
+  </footer>
+
+  <script src="lib/sql-wasm.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

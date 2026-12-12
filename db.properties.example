@@ -1,0 +1,5 @@
+# Copie este arquivo como db.properties e coloque os dados do seu MySQL.
+# O db.properties não vai para o GitHub (está no .gitignore).
+url=jdbc:mysql://localhost:3306/universidade?useTimezone=true&serverTimezone=UTC
+usuario=root
+senha=

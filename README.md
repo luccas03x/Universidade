@@ -27,23 +27,6 @@ O repositório também guarda o script com os **exercícios de SQL da aula**: cr
 
 > ⚠️ **Projeto de 2023, revisado em 2026.** A versão enviada na época não compilava (os arquivos foram redigitados no GitHub e ficaram com erros) e só tinha a opção de cadastro. Na revisão, eu corrigi o código, completei o menu e organizei o projeto. A versão original continua no histórico de commits.
 
-## 🖥️ Versão original e versão web
-
-O programa é feito em **Java**, com as janelas do `JOptionPane` e os dados num banco **MySQL**. Esse tipo de programa não roda no navegador, então não dava para publicá-lo no GitHub Pages.
-
-Por isso eu fiz uma **versão web** (pasta `docs/`) com as mesmas funções, em HTML, CSS e JavaScript. Ela funciona direto no navegador, sem instalar nada:
-
-- O banco é um **SQLite** rodando no próprio navegador (biblioteca [sql.js](https://github.com/sql-js/sql.js)), com a mesma tabela e os mesmos comandos SQL do Java
-- Depois de cada ação, a página mostra o **comando SQL que foi executado**, com os valores preenchidos
-- Tem uma aba de **Consulta SQL** para testar qualquer comando na tabela `aluno`, com alguns exemplos prontos
-- Os dados ficam salvos no navegador, e o botão **Restaurar dados de exemplo** volta tudo para o começo
-
-<p align="center">
-  <img src="img/original.png" alt="Telas do programa em Java: menu, cadastro, confirmação para apagar e lista de alunos" width="100%">
-  <br>
-  <sub>As telas do programa em Java: menu, cadastro, confirmação e lista de alunos</sub>
-</p>
-
 ## 🛠️ Tecnologias
 
 **Programa em Java**
@@ -78,11 +61,28 @@ Universidade/
 └── pom.xml
 ```
 
+## 🌐 Versão web
+
+O programa é feito em **Java**, com as janelas do `JOptionPane` e os dados num banco **MySQL**. Esse tipo de programa não roda no navegador, então não dava para publicá-lo no GitHub Pages.
+
+Por isso eu fiz uma **versão web** (pasta `docs/`) com as mesmas funções, em HTML, CSS e JavaScript. Ela funciona direto no navegador, sem instalar nada:
+
+- O banco é um **SQLite** rodando no próprio navegador (biblioteca [sql.js](https://github.com/sql-js/sql.js)), com a mesma tabela e os mesmos comandos SQL do Java
+- Depois de cada ação, a página mostra o **comando SQL que foi executado**, com os valores preenchidos
+- Tem uma aba de **Consulta SQL** para testar qualquer comando na tabela `aluno`, com alguns exemplos prontos
+- Os dados ficam salvos no navegador, e o botão **Restaurar dados de exemplo** volta tudo para o começo
+
+É só abrir o [link do site](https://luccas03x.github.io/Universidade/). Para rodar localmente, sirva a pasta `docs/` com um servidor simples (por exemplo, `python -m http.server` dentro dela), porque o navegador não carrega o banco abrindo o `index.html` direto do disco.
+
+<p align="center">
+  <img src="img/original.png" alt="Telas do programa em Java: menu, cadastro, confirmação para apagar e lista de alunos" width="100%">
+  <br>
+  <sub>As telas do programa em Java: menu, cadastro, confirmação e lista de alunos</sub>
+</p>
+
 ## ▶️ Como executar
 
-**Versão web:** é só abrir o [link do site](https://luccas03x.github.io/Universidade/). Para rodar localmente, sirva a pasta `docs/` com um servidor simples (por exemplo, `python -m http.server` dentro dela), porque o navegador não carrega o banco abrindo o `index.html` direto do disco.
-
-**Programa em Java:** ele precisa de um MySQL rodando na máquina.
+O programa em Java precisa de um MySQL rodando na máquina.
 
 1. Instale o **JDK 17 ou superior**, o **Maven** e o **MySQL**.
 2. Crie o banco rodando o script `sql/universidade.sql`.
